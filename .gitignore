@@ -42,3 +42,4 @@ renpy-sdk/
 # Local backups
 *.bak*
 img/*.bak*
+**/Icon?
