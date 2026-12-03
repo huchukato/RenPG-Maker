@@ -48,7 +48,7 @@ jobs:
           EOF
           ARGS=(
             --noconfirm --clean --windowed
-            --name "RenPG-Maker"
+            --name "RenPG Maker"
             --paths .
             --add-data "rpgm2vn/templates${SEP}rpgm2vn/templates"
             --add-data "img${SEP}img"
@@ -69,9 +69,9 @@ jobs:
         run: |
           STAGING="build/dmg_staging"
           mkdir -p "$STAGING"
-          cp -R "dist/RenPG-Maker.app" "$STAGING/"
+          cp -R "dist/RenPG Maker.app" "$STAGING/"
           ln -sf /Applications "$STAGING/Applications"
-          hdiutil create -volname "RenPG-Maker v${{ steps.ver.outputs.version }}" \
+          hdiutil create -volname "RenPG Maker v${{ steps.ver.outputs.version }}" \
             -srcfolder "$STAGING" -ov -format UDZO \
             "dist/RenPG-Maker-v${{ steps.ver.outputs.version }}-macOS.dmg"
 
@@ -79,13 +79,13 @@ jobs:
         if: runner.os == 'Windows'
         shell: bash
         run: |
-          powershell -Command "Compress-Archive -Path 'dist/RenPG-Maker' -DestinationPath 'dist/RenPG-Maker-v${{ steps.ver.outputs.version }}-Windows.zip' -Force"
+          powershell -Command "Compress-Archive -Path 'dist/RenPG Maker' -DestinationPath 'dist/RenPG-Maker-v${{ steps.ver.outputs.version }}-Windows.zip' -Force"
 
       - name: Package Linux TAR.GZ
         if: runner.os == 'Linux'
         shell: bash
         run: |
-          tar -czf "dist/RenPG-Maker-v${{ steps.ver.outputs.version }}-Linux.tar.gz" -C dist RenPG-Maker
+          tar -czf "dist/RenPG-Maker-v${{ steps.ver.outputs.version }}-Linux.tar.gz" -C dist "RenPG Maker"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
