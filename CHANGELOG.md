@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1]
+
+### Added
+
+- Native packages for macOS (DMG), Windows (ZIP) and Linux (TAR.GZ) — no Python installation required.
+- Automated releases via GitHub Actions.
+
 ## [0.2.0]
 
 **Date:** July 18, 2026  
